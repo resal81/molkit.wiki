@@ -98,6 +98,8 @@ MNH3    MNH3   2    0.082619
 ```
  
 ### gb.itp     
+```
+```
 
 ### cmap.itp 
 ```
@@ -122,41 +124,59 @@ MNH3    MNH3   2    0.082619
 ```        
 
 ### merged.rtp  
+```
+```
 
 ### merged.c.tdb     
+```
+```
 
 ### merged.r2b 
+```
+```
 
-### merged.hdb      
-
-
-
-
-           
-
-### ions.itp                  
-
-                
-
-              
-
-### spc.itp    
-               
-### tip3p.itp
-
-### tip4p.itp
-         
-
-           
-
-           
+### merged.hdb          
+```
+```
 
 ### merged.arn                
+```
+```
 
 ### merged.n.tdb              
+```
+```
 
-### merged.vsd                
+### merged.vsd    
+```
+```
 
-### spce.itp                  
-
+### ions.itp  
+```
+```
+          
 ### watermodels.dat
+```
+tip3p   TIP3P   TIP 3-point, recommended, by default uses CHARMM TIP3 with LJ on H
+tip4p   TIP4P   TIP 4-point
+tip5p   TIP5P   TIP 5-point
+spc     SPC     simple point charge
+spce    SPC/E   extended simple point charge
+```
+### spc.itp      
+```
+```
+
+### spce.itp    
+```
+```
+              
+### tip3p.itp
+```
+```
+
+### tip4p.itp
+```
+```
+                     
+
