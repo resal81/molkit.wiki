@@ -1,3 +1,6 @@
+### About
+Excerpts from GMX-formatted CHARMM forcefield. [Source](http://mackerell.umaryland.edu/charmm_ff.shtml#top)
+
 ### forcefield.doc 
 
 ### forcefield.itp     
@@ -125,30 +128,174 @@ MNH3    MNH3   2    0.082619
 
 ### merged.rtp  
 ```
+[ ALA ]
+  [ atoms ]
+	    N   NH1   -0.470  0
+	   HN     H    0.310  1
+	   CA   CT1    0.070  2
+	   HA   HB1    0.090  3
+	   CB   CT3   -0.270  4
+	  HB1   HA3    0.090  5
+	  HB2   HA3    0.090  6
+	  HB3   HA3    0.090  7
+	    C     C    0.510  8
+	    O     O   -0.510  9
+  [ bonds ]
+	   CB    CA
+	    N    HN
+	    N    CA
+	    C    CA
+	    C    +N
+	   CA    HA
+	   CB   HB1
+	   CB   HB2
+	   CB   HB3
+	    O     C
+  [ impropers ]
+	    N    -C    CA    HN
+	    C    CA    +N     O
+  [ cmap ]
+	   -C     N    CA     C    +N
+[ ALAD ]
+  [ atoms ]
+	   CL   CT3   -0.270  0
+	  HL1   HA3    0.090  1
+	  HL2   HA3    0.090  2
+	  HL3   HA3    0.090  3
+	  CLP     C    0.510  4
+	   OL     O   -0.510  5
+	   NL   NH1   -0.470  6
+	   HL     H    0.310  7
+	   CA   CT1    0.070  8
+	   HA   HB1    0.090  9
+	   CB   CT3   -0.270 10
+	  HB1   HA3    0.090 11
+	  HB2   HA3    0.090 12
+	  HB3   HA3    0.090 13
+	  CRP     C    0.510 14
+	   OR     O   -0.510 15
+	   NR   NH1   -0.470 16
+	   HR     H    0.310 17
+	   CR   CT3   -0.110 18
+	  HR1   HA3    0.090 19
+	  HR2   HA3    0.090 20
+	  HR3   HA3    0.090 21
+  [ bonds ]
+	   CL   CLP
+	  CLP    NL
+	   NL    CA
+	   CA   CRP
+	  CRP    NR
+	   NR    CR
+	   NL    HL
+	   NR    HR
+	   CA    HA
+	   CA    CB
+	   CL   HL1
+	   CL   HL2
+	   CL   HL3
+	   CB   HB1
+	   CB   HB2
+	   CB   HB3
+	   CR   HR1
+	   CR   HR2
+	   CR   HR3
+	  CLP    OL
+	  CRP    OR
+  [ impropers ]
+	  CLP    CL    NL    OL
+	   NL   CLP    CA    HL
+	  CRP    CA    NR    OR
+	   NR   CRP    CR    HR
+  [ cmap ]
+	  CLP    NL    CA   CRP    NR
+
+
 ```
 
 ### merged.c.tdb     
 ```
+[ None ]
+
+[ COO- ]
+[ replace ]
+ C  C   CC      12.011  0.34
+ O  OT1 OC      15.9994 -0.67
+ OXT    OT2 OC      15.9994 -0.67
+[ add ]
+ 2  8   OT  C   CA  N
+    OC  15.9994 -0.67   -1
+[ impropers ]
+ C  CA  OT2 OT1
 ```
 
 ### merged.r2b 
 ```
+; rtp residue to rtp building block table
+;GMX   Force-field
+HISD    HSD
+HIS1    HSD
+HISE    HSE
+HISH    HSP
+LYSN    LSN
+ASPH    ASPP
+GLUH    GLUP
+RA      ADE
+RG      GUA
+RU      URA
+RC      CYT
 ```
 
 ### merged.hdb          
 ```
+ACE     1
+3   4   HH3 CH3 C   O
+AIB     3
+1   1   HN  N   -C  CA
+3   4   HB1 CB1 CA  N
+3   4   HB2 CB2 CA  N
+VAL     5
+1   1   HN  N   -C  CA
+1   5   HA  CA  N   C   CB
+1   5   HB  CB  CA  CG1 CG2
+3   4   HG1 CG1 CB  CA
+3   4   HG2 CG2 CB  CA
 ```
 
 ### merged.arn                
 ```
+; atom renaming specification
+; residue   gromacs  forcefield
+   *           H        HN
 ```
 
 ### merged.n.tdb              
 ```
+[ None ]
+
+[ GLY-NH3+ ]
+[ replace ]
+ N  N   NH3     14.0070 -0.3
+ CA CA  CT2     12.011  0.13
+[ Add ]
+ 3  4   H   N   CA  C
+    HC  1.008   0.33    -1
+[ delete ]
+ HN
 ```
 
 ### merged.vsd    
 ```
+[ NH3 ]
+  NH3     CT1     MNH3
+  NH3     CT2     MNH3
+  NH3     CT3     MNH3
+  NH3L    CTL2    MNH3
+
+[ NH2 ]
+   NH2  planar
+   NP   planar
+   NC2  planar
 ```
 
 ### ions.itp  
@@ -165,6 +312,35 @@ spce    SPC/E   extended simple point charge
 ```
 ### spc.itp      
 ```
+[ moleculetype ]
+; molname   nrexcl
+SOL     2
+
+[ atoms ]
+;   nr   type  resnr residue  atom   cgnr     charge       mass
+     1     OW   1    SOL     OW      1      -0.82
+     2     HW   1    SOL    HW1      1       0.41
+     3     HW   1    SOL    HW2      1       0.41
+
+#ifndef FLEXIBLE
+[ settles ]
+; OW    funct   doh dhh
+1   1   0.1 0.16330
+
+[ exclusions ]
+1   2   3
+2   1   3
+3   1   2
+#else
+[ bonds ]
+; i j   funct   length  force.c.
+1   2   1   0.1 345000  0.1     345000
+1   3   1   0.1 345000  0.1     345000
+
+[ angles ]
+; i j   k   funct   angle   force.c.
+2   1   3   1   109.47  383 109.47  383
+#endif
 ```
 
 ### spce.itp    
