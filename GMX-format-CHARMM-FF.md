@@ -1,6 +1,6 @@
 ### forcefield.doc 
 
-### ### forcefield.itp     
+### forcefield.itp     
 ```
 #define _FF_CHARMM
 
